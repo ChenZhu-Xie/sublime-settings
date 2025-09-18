@@ -1,0 +1,36 @@
+{
+	"bootstrapped": true,
+	"installed_packages":
+	[
+		"ClearConsole",
+		"Dracula Color Scheme",
+		"Find++",
+		"FindInFiles-addon",
+		"LaTeX-cwl",
+		"LaTeXTools",
+		"LSP-copilot",
+		"Package Control",
+		"Pieces",
+		"Search in Project",
+		"Simple Fuzzy",
+		"StickySearch",
+		"WakaTime",
+	],
+	"in_process_packages":
+	[
+	],
+	"channels":
+	[ 
+		// https://github.com/SublimeText/LaTeXTools/issues/1601#issuecomment-2611859136
+		"https://packagecontrol.github.io/channel/channel_v4.json",
+		// https://stackoverflow.com/a/40980214/23904092
+		"https://packagecontrol.io/channel_v3.json",
+		"https://web.archive.org/web/20150905194312/https://packagecontrol.io/channel_v3.json",
+		"https://raw.githubusercontent.com/Keris/st3-channel/master/channel_v3.json",
+		// https://github.com/HBLong/channel_v3_daily ← https://chengpeiquan.com/article/sublime-text-install-package
+		"https://raw.githubusercontent.com/HBLong/channel_v3_daily/master/channel_v3.json",
+		// https://blog.csdn.net/zhanglong_4444/article/details/104463759
+		"https://raw.githubusercontent.com/SuCicada/channel_v3.json/master/channel_v3.json",
+		"https://erhan.in/channel_v3.json",
+	],
+}

@@ -1,0 +1,10 @@
+{
+    "lunch_onboarding": true,
+    "open": true,
+    "create": true,
+    "search": true,
+    "ask": true,
+    "copilot": true,
+    "explain": true,
+    "share": true
+}

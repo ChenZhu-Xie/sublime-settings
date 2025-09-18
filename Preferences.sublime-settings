@@ -1,0 +1,58 @@
+{
+	// ======  Initiate  ======
+	"index_files": true,
+	"update_check": false,
+	// ======  Package Control  ======
+	"ignored_packages":
+	[
+		//"Package Control",
+		"Vintage",
+	],
+	// ======  Auto Complete  ======
+	"added_words":
+	[
+		"reactance"
+	],
+	"auto_complete": true,
+	"auto_complete_delay": 100,
+	"auto_complete_selector": "source, text",
+	"auto_complete_triggers":
+	[
+		{
+			"characters": "<",
+			"selector": "text.html",
+		},
+		{
+			"characters": "\\",
+			"selector": "text.tex.latex",
+		}
+	],
+	// ======  Edit  ======
+	"auto_match_enabled": true,
+	"spell_check": true,
+	"tab_completion": false,
+	// ======  Editor  ======
+	"save_on_focus_lost": true,
+	"highlight_line": false,
+	"caret_style": "phase",
+	"translate_tabs_to_spaces": false,
+	"trim_trailing_white_space_on_save": true,
+	"word_wrap": false,
+	// ======  Font  ======  https://github.com/JetBrains/JetBrainsMono/issues/530
+	// "font_options": ["gdi"],
+	// "font_face": "Noto Serif CJK SC",
+	"font_face": "Inconsolata-LXGWMono", 
+	// "font_face": "Source Han Mono SC", 
+	// "font_face": "Inconsolata", 
+	// "fallback_font_face": "LXGW Bright",
+    "font_size": 16,
+	// ======  Spacing  ======
+    "line_padding_top": 4,
+    "line_padding_bottom": 4,
+	// ======  Scheme  ======
+    "color_scheme": "auto",
+	// "color_scheme": "Packages/Color Scheme - Default/Mariana.sublime-color-scheme",
+	"theme": "auto",
+	"dark_color_scheme": "Packages/Dracula Color Scheme/Dracula.tmTheme",
+	"light_color_scheme": "Packages/Dracula Color Scheme/Dracula.tmTheme",
+}

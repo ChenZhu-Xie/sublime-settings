@@ -1,0 +1,85 @@
+[
+
+	// ==========================================================
+
+	// { "keys": ["ctrl+1"], "command": "find_next" },
+    // { "keys": ["ctrl+2"], "command": "find_prev" },
+
+	// ==========================================================
+
+	// === 主菜单 ===
+	{ "keys": ["ctrl+shift+q"], "command": "quick_line_navigator_menu" },
+
+	/// === 主要搜索功能 ===
+    { "keys": ["alt+r"], "command": "quick_line_navigator", "args": {"scope": "file"} },
+    { "keys": ["ctrl+alt+r"], "command": "quick_line_navigator", "args": {"scope": "project"} },
+    { "keys": ["shift+alt+r"], "command": "quick_line_navigator", "args": {"scope": "folder"} },
+    { "keys": ["ctrl+shift+alt+r"], "command": "quick_line_navigator_open_files" },
+    
+    // === 过滤器控制 ===
+    { "keys": ["ctrl+alt+f"], "command": "toggle_extension_filters" },  // 永久切换
+    { "keys": ["ctrl+alt+shift+f"], "command": "toggle_extension_filters_temporary" },  // 临时切换
+    { "keys": ["ctrl+alt+s"], "command": "show_filter_status" },  // 显示过滤器状态
+    
+    // === 文件夹设置 ===
+    { "keys": ["ctrl+alt+d"], "command": "set_search_folder" },  // 设置搜索文件夹
+    { "keys": ["ctrl+alt+shift+d"], "command": "clear_search_folder" },  // 清除搜索文件夹
+    
+    // === 高亮管理 ===
+    { "keys": ["ctrl+alt+h"], "command": "clear_keyword_highlights" },  // 清除所有高亮
+    { "keys": ["ctrl+shift+h"], "command": "clear_current_view_highlights" },  // 清除当前视图高亮
+
+    // ==========================================================
+
+	{ "keys": ["shift+alt+c"], "command": "toggle_regex" }, // alt+c has been used
+	{
+        "keys": ["shift+alt+v"], // Pieces: Manage Conversation Context
+        "command": "pieces_context_manager"
+    },
+    
+	// ==========================================================
+
+	// 禁止空选区复制整行，for Quicker 动作 插入 \textcolor{}{...} 等
+	{ "keys": ["ctrl+c"], "command": "noop", "context":
+	    [ { "key": "selection_empty", "operator": "equal", "operand": true } ]
+	},
+
+	// 保留正常复制
+	{ "keys": ["ctrl+c"], "command": "copy", "context":
+	    [ { "key": "selection_empty", "operator": "equal", "operand": false } ]
+	},
+
+	// ==========================================================
+
+	// { "keys": ["ctrl+shift+f"], "command": "blitz_search_this" },
+	// { "keys": ["ctrl+shift+h"], "command": "blitz_replace_this" },
+
+	// 原生：Search in Project（rg）
+	{ "keys": ["ctrl+shift+f"], "command": "search_in_project" },
+	// { "keys": ["ctrl+shift+f"], "command": "search_in_project", "args": { "type": "search" } },
+	
+	// ==========================================================
+
+  	// 交互：rg | fzf（第一次尝试写的插件）
+  	// { "keys": ["ctrl+alt+f"], "command": "rg_fzf_search" },
+
+	// ==========================================================
+
+	{ "keys": ["alt+z"], "command": "toggle_side_bar" },
+
+	// ==========================================================
+
+	{ "keys": ["alt+w"], "command": "build" },
+
+	{ "keys": ["ctrl+["], "command": "jump_back" },
+	{ "keys": ["ctrl+]"], "command": "jump_forward" },
+
+	// first letter da-xie (this .file no Chinese allowed)
+	{ "keys": ["ctrl+t"], "command": "title_case" },
+
+	// (LaTeX) jump to pdf
+	{ 	"keys": ["alt+x"], 
+		"context":  [
+			{"key": "selector", "operator": "equal", "operand": "text.tex.latex"}],
+		"command": "latextools_jumpto_pdf", "args": {"from_keybinding": true}},
+]

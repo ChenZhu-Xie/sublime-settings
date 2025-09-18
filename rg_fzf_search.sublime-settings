@@ -1,0 +1,6 @@
+{
+  "rg_path": "F:\\Search_tool\\ripgrep-14.1.1-x86_64-pc-windows-msvc\\rg.exe",
+  "fzf_path": "F:\\Search_tool\\fzf-0.65.1-windows_amd64\\fzf.exe",
+  "default_args": ["--no-ignore", "-S"],
+  "cwd_strategy": "first_folder"   // 也可 "active_file" 或 "window_cwd"
+}
