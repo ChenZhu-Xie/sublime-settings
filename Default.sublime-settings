@@ -7,7 +7,6 @@
     "extension_filters_project": null,
     "file_extensions":
     [
-		".tex"
 	],
     "file_extensions_blacklist":
     [
@@ -82,10 +81,15 @@
 		"hg",
 		"tmp",
 		"cache",
-		"log"
+		"log",
+		"swp",
+		"swo",
+		"swn",
+		"bak",
+		"~"
 	],
     "max_display_length": 120,
     "preview_on_highlight": true,
-    "search_folder_path": "D:\\C2D\\Desktop\\Code\\Latex\\TexStudio\\0.njuthesis\\NJU_thesis_doctor__xcz\\docs\\chapters",
+    "search_folder_path": "",
     "show_line_numbers": true,
 }

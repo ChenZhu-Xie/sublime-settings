@@ -8,14 +8,14 @@
 		// TeX distro: "miktex" or "texlive"
 		"distro" : "texlive",
 		// Command to invoke Sumatra. If blank, "SumatraPDF.exe" is used (it has to be on your PATH)
-		"sumatra": "F:\\Book_reader\\SumatraPDF\\SumatraPDF.exe",
+		"sumatra": "E:\\Scoop\\apps\\sumatrapdf\\current\\SumatraPDF.exe",
 		// Command to invoke Sublime Text. Used if the keep_focus toggle is true.
 		// If blank, "subl.exe" or "sublime_text.exe" will be used.
 		"sublime_executable": "E:\\Text_editor\\SublimeText\\subl.exe",
 		// how long (in seconds) to wait after the jump_to_pdf command completes
 		// before switching focus back to Sublime Text. This may need to be
 		// adjusted depending on your machine and configuration.
-		"keep_focus_delay": 0.1
+		"keep_focus_delay": 120
 	},
 	// ------------
 	// "builder": "simple",

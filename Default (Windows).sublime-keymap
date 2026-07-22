@@ -1,43 +1,48 @@
 [
+	// ========================= Bracket Highlighter
 
-	// ==========================================================
+    // --- 基础开关与显示 ---
+    { "keys": ["ctrl+alt+h"], "command": "bh_toggle_enable" }, // 切换 BH 是否启用
+    { "keys": ["ctrl+alt+v"], "command": "bh_toggle_high_visibility" }, // 高亮模式切换
 
-	// { "keys": ["ctrl+1"], "command": "find_next" },
-    // { "keys": ["ctrl+2"], "command": "find_prev" },
+    // --- 跳转与寻找 (Jump) ---
+    { "keys": ["ctrl+m"], "command": "bh_key", "args": { "plugin": { "args": {"select": "right", "alternate": true}, "command": "bh_modules.bracketselect" }, "lines": true, "no_outside_adj": null } },
+    { "keys": ["ctrl+alt+up"], "command": "bh_key", "args": { "lines": true, "plugin": { "command": "bh_modules.bracketselect", "args": {"select": "left"} } } },
+    { "keys": ["ctrl+alt+down"], "command": "bh_key", "args": { "lines": true, "plugin": { "command": "bh_modules.bracketselect", "args": {"select": "right"} } } },
 
-	// ==========================================================
+    // --- 选择 (Select) ---
+    { "keys": ["ctrl+alt+s"], "command": "bh_key", "args": { "lines": true, "plugin": { "command": "bh_modules.bracketselect" } } }, // 选择括号内内容
+    { "keys": ["ctrl+alt+d"], "command": "bh_key", "args": { "lines": true, "plugin": { "command": "bh_modules.bracketselect", "args": {"always_include_brackets": true} } } }, // 包含括号一起选
+    { "keys": ["ctrl+shift+alt+up"], "command": "bh_key", "args": { "lines": true, "plugin": { "command": "bh_modules.bracketselect", "args": {"select": "left", "extend": true} } } },
+    { "keys": ["ctrl+shift+alt+down"], "command": "bh_key", "args": { "lines": true, "plugin": { "command": "bh_modules.bracketselect", "args": {"select": "right", "extend": true} } } },
 
-	// === 主菜单 ===
-	{ "keys": ["ctrl+shift+q"], "command": "quick_line_navigator_menu" },
+    // --- 变换与删除 (Modify) ---
+    { "keys": ["ctrl+shift+alt+backspace"], "command": "bh_remove_brackets" }, // 删除括号 (剥皮)
+    { "keys": ["ctrl+shift+alt+w"], "command": "wrap_brackets" }, // 用括号包裹
+    { "keys": ["ctrl+shift+alt+e"], "command": "swap_brackets" }, // 变换括号类型 (如 [ 改 { )
+    { "keys": ["ctrl+shift+alt+q"], "command": "bh_key", "args": { "lines": true, "plugin": { "type": ["single_quote", "double_quote"], "command": "bh_modules.swapquotes" } } }, // 切换单双引号
 
-	/// === 主要搜索功能 ===
-    { "keys": ["alt+r"], "command": "quick_line_navigator", "args": {"scope": "file"} },
-    { "keys": ["ctrl+alt+r"], "command": "quick_line_navigator", "args": {"scope": "project"} },
-    { "keys": ["shift+alt+r"], "command": "quick_line_navigator", "args": {"scope": "folder"} },
-    { "keys": ["ctrl+shift+alt+r"], "command": "quick_line_navigator_open_files" },
-    
-    // === 过滤器控制 ===
-    { "keys": ["ctrl+alt+f"], "command": "toggle_extension_filters" },  // 永久切换
-    { "keys": ["ctrl+alt+shift+f"], "command": "toggle_extension_filters_temporary" },  // 临时切换
-    { "keys": ["ctrl+alt+s"], "command": "show_filter_status" },  // 显示过滤器状态
-    
-    // === 文件夹设置 ===
-    { "keys": ["ctrl+alt+d"], "command": "set_search_folder" },  // 设置搜索文件夹
-    { "keys": ["ctrl+alt+shift+d"], "command": "clear_search_folder" },  // 清除搜索文件夹
-    
-    // === 高亮管理 ===
-    { "keys": ["ctrl+alt+h"], "command": "clear_keyword_highlights" },  // 清除所有高亮
-    { "keys": ["ctrl+shift+h"], "command": "clear_current_view_highlights" },  // 清除当前视图高亮
+    // --- HTML/XML 标签专属 ---
+    { "keys": ["ctrl+alt+t"], "command": "bh_key", "args": { "plugin": { "type": ["cfml", "html", "angle"], "command": "bh_modules.tagnameselect" } } }, // 选中标签名
+    { "keys": ["ctrl+alt+right"], "command": "bh_key", "args": { "plugin": { "type": ["cfml", "html", "angle"], "command": "bh_modules.tagattrselect", "args": {"direction": "right"} } } },
+    { "keys": ["ctrl+alt+left"], "command": "bh_key", "args": { "plugin": { "type": ["cfml", "html", "angle"], "command": "bh_modules.tagattrselect", "args": {"direction": "left"} } } },
 
-    // ==========================================================
+    // --- 其他 ---
+    { "keys": ["ctrl+alt+["], "command": "bh_key", "args": { "plugin": { "command" : "bh_modules.foldbracket" } } }, // 折叠括号内容
+    { "keys": ["ctrl+alt+x"], "command": "bh_toggle_string_escape_mode" }, // 切换字符串转义模式
+
+    // ========================= Quicker
 
 	{ "keys": ["shift+alt+c"], "command": "toggle_regex" }, // alt+c has been used
+
+	// ========================= Pieces
+
 	{
         "keys": ["shift+alt+v"], // Pieces: Manage Conversation Context
         "command": "pieces_context_manager"
     },
     
-	// ==========================================================
+	// ========================= Quicker
 
 	// 禁止空选区复制整行，for Quicker 动作 插入 \textcolor{}{...} 等
 	{ "keys": ["ctrl+c"], "command": "noop", "context":
@@ -49,25 +54,25 @@
 	    [ { "key": "selection_empty", "operator": "equal", "operand": false } ]
 	},
 
-	// ==========================================================
+	// ========================= search_in_project
 
 	// { "keys": ["ctrl+shift+f"], "command": "blitz_search_this" },
 	// { "keys": ["ctrl+shift+h"], "command": "blitz_replace_this" },
 
 	// 原生：Search in Project（rg）
-	{ "keys": ["ctrl+shift+f"], "command": "search_in_project" },
+	// { "keys": ["ctrl+shift+f"], "command": "search_in_project" },
 	// { "keys": ["ctrl+shift+f"], "command": "search_in_project", "args": { "type": "search" } },
 	
-	// ==========================================================
+	// ========================= rg_fzf_search
 
   	// 交互：rg | fzf（第一次尝试写的插件）
   	// { "keys": ["ctrl+alt+f"], "command": "rg_fzf_search" },
 
-	// ==========================================================
+	// ========================= toggle_side_bar
 
 	{ "keys": ["alt+z"], "command": "toggle_side_bar" },
 
-	// ==========================================================
+	// ========================= LaTeX
 
 	{ "keys": ["alt+w"], "command": "build" },
 
@@ -81,5 +86,6 @@
 	{ 	"keys": ["alt+x"], 
 		"context":  [
 			{"key": "selector", "operator": "equal", "operand": "text.tex.latex"}],
-		"command": "latextools_jumpto_pdf", "args": {"from_keybinding": true}},
+		"command": "latextools_jumpto_pdf", "args": {"from_keybinding": true}
+	},
 ]

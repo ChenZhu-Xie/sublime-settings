@@ -1,0 +1,30 @@
+// Settings in here override those in "OpenAI completion/openAI.sublime-settings"
+{
+    "proxy": {
+        "address": "127.0.0.1", // required
+        "port": 8317, // required
+        // "username": "gemini-2.5-pro",
+        // "password": "ABC-123456"
+    },
+    // "token": "ABC-123456",
+    // "status_hint": [
+    //   "name",
+    //   "output_mode",
+    //   "chat_model",
+    //   "sheets"
+    // ],
+	"assistants": [
+        {
+            "name": "Gemini 2.5 Pro",
+            "url": "http://127.0.0.1:8317/v1/chat/completions",
+            "token": "ABC-123456",
+            // "model": "gemini-2.5-pro",
+            "chat_model": "gemini-2.5-pro",
+            "assistant_role": "You are a senior code assistant",
+            // "max_tokens": 4000,
+            "api_type": "open_ai",
+            // "api_type": "plain_text",
+            "stream": true,
+        }
+    ]
+}
